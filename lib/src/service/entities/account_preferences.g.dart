@@ -55,7 +55,7 @@ Map<String, dynamic> _$AccountPreferencesToJson(_AccountPreferences instance) =>
     <String, dynamic>{
       'posting:default:visibility': instance.defaultVisibility.toJson(),
       'posting:default:sensitive': instance.isDefaultSensitive,
-      'posting:default:language': _$LanguageEnumMap[instance.defaultLanguage]!,
+      'posting:default:language': instance.defaultLanguage.toJson(),
       'reading:expand:media':
           _$DisplayMediaSettingEnumMap[instance.expandMediaSetting]!,
       'reading:expand:spoilers': instance.hasExpandSpoilers,

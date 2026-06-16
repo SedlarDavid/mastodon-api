@@ -136,7 +136,7 @@ Map<String, dynamic> _$StatusToJson(_Status instance) => <String, dynamic>{
   'favourites_count': instance.favouritesCount,
   'replies_count': instance.repliesCount,
   'reblogs_count': instance.reblogsCount,
-  'language': ?_$LanguageEnumMap[instance.language],
+  'language': ?instance.language?.toJson(),
   'in_reply_to_id': ?instance.inReplyToId,
   'in_reply_to_account_id': ?instance.inReplyToAccountId,
   'favourited': ?instance.isFavourited,

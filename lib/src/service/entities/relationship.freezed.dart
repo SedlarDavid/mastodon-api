@@ -16,8 +16,13 @@ T _$identity<T>(T value) => value;
 mixin _$Relationship {
 
 /// The account ID.
- String get id;///  This user’s profile bio
-@JsonKey(name: 'note') String get bio;/// Are you following this user?
+ String get id;///  This user’s profile bio. Optional — some re-implementers (e.g.
+///  Pixelfed) return `note: null`; defaults to empty.
+@JsonKey(name: 'note') String get bio;// Relationship booleans default to false: non-Mastodon AP servers (e.g.
+// Pixelfed) omit or null many of these, and "absent" semantically means the
+// relationship flag is not set. Keeps deserialization from throwing while
+// staying correct (no edge → not following / not blocking / etc.).
+/// Are you following this user?
 @JsonKey(name: 'following') bool get isFollowing;/// Are you followed by this user?
 @JsonKey(name: 'followed_by') bool get isFollowed;/// Are you receiving this user’s boosts in your home timeline?
 @JsonKey(name: 'showing_reblogs') bool get isShowingReblogs;/// Have you enabled notifications for this user?
@@ -236,13 +241,18 @@ return $default(_that.id,_that.bio,_that.isFollowing,_that.isFollowed,_that.isSh
 
 @JsonSerializable(includeIfNull: false)
 class _Relationship implements Relationship {
-  const _Relationship({required this.id, @JsonKey(name: 'note') required this.bio, @JsonKey(name: 'following') required this.isFollowing, @JsonKey(name: 'followed_by') required this.isFollowed, @JsonKey(name: 'showing_reblogs') required this.isShowingReblogs, @JsonKey(name: 'notifying') required this.isNotifying, @JsonKey(name: 'blocking') required this.isBlocking, @JsonKey(name: 'blocked_by') required this.isBlocked, @JsonKey(name: 'muting') required this.isMuting, @JsonKey(name: 'muting_notifications') required this.isMutingNotifications, @JsonKey(name: 'requested') required this.isRequested, @JsonKey(name: 'domain_blocking') required this.isDomainBlocking, @JsonKey(name: 'endorsed') required this.isEndorsed, final  List<Language>? languages}): _languages = languages;
+  const _Relationship({required this.id, @JsonKey(name: 'note') this.bio = '', @JsonKey(name: 'following') this.isFollowing = false, @JsonKey(name: 'followed_by') this.isFollowed = false, @JsonKey(name: 'showing_reblogs') this.isShowingReblogs = false, @JsonKey(name: 'notifying') this.isNotifying = false, @JsonKey(name: 'blocking') this.isBlocking = false, @JsonKey(name: 'blocked_by') this.isBlocked = false, @JsonKey(name: 'muting') this.isMuting = false, @JsonKey(name: 'muting_notifications') this.isMutingNotifications = false, @JsonKey(name: 'requested') this.isRequested = false, @JsonKey(name: 'domain_blocking') this.isDomainBlocking = false, @JsonKey(name: 'endorsed') this.isEndorsed = false, final  List<Language>? languages}): _languages = languages;
   factory _Relationship.fromJson(Map<String, dynamic> json) => _$RelationshipFromJson(json);
 
 /// The account ID.
 @override final  String id;
-///  This user’s profile bio
+///  This user’s profile bio. Optional — some re-implementers (e.g.
+///  Pixelfed) return `note: null`; defaults to empty.
 @override@JsonKey(name: 'note') final  String bio;
+// Relationship booleans default to false: non-Mastodon AP servers (e.g.
+// Pixelfed) omit or null many of these, and "absent" semantically means the
+// relationship flag is not set. Keeps deserialization from throwing while
+// staying correct (no edge → not following / not blocking / etc.).
 /// Are you following this user?
 @override@JsonKey(name: 'following') final  bool isFollowing;
 /// Are you followed by this user?

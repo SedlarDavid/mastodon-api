@@ -80,7 +80,7 @@ Map<String, dynamic> _$InstanceToJson(_Instance instance) => <String, dynamic>{
   'short_description': instance.shortDescription,
   'email': instance.email,
   'version': instance.version,
-  'languages': instance.languages.map((e) => _$LanguageEnumMap[e]!).toList(),
+  'languages': instance.languages.map((e) => e.toJson()).toList(),
   'stats': instance.statistics.toJson(),
   'thumbnail': ?instance.thumbnail,
   'registrations': instance.isRegistrationsEnabled,

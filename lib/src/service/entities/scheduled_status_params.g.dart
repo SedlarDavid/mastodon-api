@@ -63,7 +63,7 @@ Map<String, dynamic> _$ScheduledStatusParamsToJson(
   'poll': ?instance.poll?.toJson(),
   'media_ids': ?instance.mediaIds,
   'in_reply_to_id': ?instance.inReplyToStatusId,
-  'language': ?_$LanguageEnumMap[instance.language],
+  'language': ?instance.language?.toJson(),
   'visibility': ?instance.visibility?.toJson(),
   'idempotency': ?instance.idempotency,
   'sensitive': ?instance.isSensitive,

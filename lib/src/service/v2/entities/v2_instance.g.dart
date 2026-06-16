@@ -63,22 +63,21 @@ _V2Instance _$V2InstanceFromJson(Map json) => $checkedCreate(
   fieldKeyMap: const {'sourceUrl': 'source_url'},
 );
 
-Map<String, dynamic> _$V2InstanceToJson(
-  _V2Instance instance,
-) => <String, dynamic>{
-  'domain': instance.domain,
-  'title': instance.title,
-  'description': instance.description,
-  'usage': instance.usage.toJson(),
-  'source_url': instance.sourceUrl,
-  'version': instance.version,
-  'languages': instance.languages.map((e) => _$LanguageEnumMap[e]!).toList(),
-  'thumbnail': ?instance.thumbnail?.toJson(),
-  'configuration': ?instance.configuration?.toJson(),
-  'registrations': instance.registrations.toJson(),
-  'contact': instance.contact.toJson(),
-  'rules': ?instance.rules?.map((e) => e.toJson()).toList(),
-};
+Map<String, dynamic> _$V2InstanceToJson(_V2Instance instance) =>
+    <String, dynamic>{
+      'domain': instance.domain,
+      'title': instance.title,
+      'description': instance.description,
+      'usage': instance.usage.toJson(),
+      'source_url': instance.sourceUrl,
+      'version': instance.version,
+      'languages': instance.languages.map((e) => e.toJson()).toList(),
+      'thumbnail': ?instance.thumbnail?.toJson(),
+      'configuration': ?instance.configuration?.toJson(),
+      'registrations': instance.registrations.toJson(),
+      'contact': instance.contact.toJson(),
+      'rules': ?instance.rules?.map((e) => e.toJson()).toList(),
+    };
 
 const _$LanguageEnumMap = {
   Language.afar: 'aa',

@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$InstanceUrlsConfiguration {
 
-/// The Web Sockets URL for connecting to the streaming API.
+/// The Web Sockets URL for connecting to the streaming API. Optional —
+/// non-Mastodon AP servers (e.g. Pixelfed) omit it; defaults to empty.
  String get streaming;
 /// Create a copy of InstanceUrlsConfiguration
 /// with the given fields replaced by the non-null parameter values.
@@ -210,11 +211,12 @@ return $default(_that.streaming);case _:
 
 @JsonSerializable(includeIfNull: false)
 class _InstanceUrlsConfiguration implements InstanceUrlsConfiguration {
-  const _InstanceUrlsConfiguration({required this.streaming});
+  const _InstanceUrlsConfiguration({this.streaming = ''});
   factory _InstanceUrlsConfiguration.fromJson(Map<String, dynamic> json) => _$InstanceUrlsConfigurationFromJson(json);
 
-/// The Web Sockets URL for connecting to the streaming API.
-@override final  String streaming;
+/// The Web Sockets URL for connecting to the streaming API. Optional —
+/// non-Mastodon AP servers (e.g. Pixelfed) omit it; defaults to empty.
+@override@JsonKey() final  String streaming;
 
 /// Create a copy of InstanceUrlsConfiguration
 /// with the given fields replaced by the non-null parameter values.

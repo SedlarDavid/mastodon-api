@@ -14,8 +14,9 @@ part 'instance_urls_configuration.g.dart';
 abstract class InstanceUrlsConfiguration with _$InstanceUrlsConfiguration {
   @JsonSerializable(includeIfNull: false)
   const factory InstanceUrlsConfiguration({
-    /// The Web Sockets URL for connecting to the streaming API.
-    required String streaming,
+    /// The Web Sockets URL for connecting to the streaming API. Optional —
+    /// non-Mastodon AP servers (e.g. Pixelfed) omit it; defaults to empty.
+    @Default('') String streaming,
   }) = _InstanceUrlsConfiguration;
 
   factory InstanceUrlsConfiguration.fromJson(Map<String, Object?> json) =>
